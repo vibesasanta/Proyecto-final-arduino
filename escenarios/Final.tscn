@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://das4fon21vin6"]
+
+[ext_resource type="Script" uid="uid://c6mqw45dk5p63" path="res://scripts/Final.gd" id="1_kyxq2"]
+[ext_resource type="Script" uid="uid://dl1j7rvi5vnae" path="res://scripts/ControlFinal.gd" id="2_adspg"]
+[ext_resource type="Texture2D" uid="uid://c1qvyjdo21hy" path="res://asets/sprites/cursor.png" id="2_vuy3n"]
+[ext_resource type="Texture2D" uid="uid://nnaiftmibk50" path="res://asets/sprites/menu game over.png" id="2_y4ccj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mwguu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxwqt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y4ccj"]
+size = Vector2(20, 15.75)
+
+[node name="Final" type="Node2D" unique_id=1857572794]
+script = ExtResource("1_kyxq2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=709900622]
+texture_filter = 1
+position = Vector2(480.11115, 270.125)
+scale = Vector2(3.9981484, 3.9981484)
+texture = ExtResource("2_y4ccj")
+
+[node name="Titulo" type="Node2D" parent="." unique_id=1416387073]
+
+[node name="Titulo" type="Label" parent="Titulo" unique_id=932933508]
+offset_left = 186.0
+offset_top = -31.0
+offset_right = 749.0
+offset_bottom = 152.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 65
+text = "Has Ganado"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Puntuación" type="Label" parent="Titulo" unique_id=1209104710]
+offset_left = 150.0
+offset_top = 55.0
+offset_right = 713.0
+offset_bottom = 238.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 65
+text = "Puntuación:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Puntos" type="Label" parent="Titulo" unique_id=244383206]
+offset_left = 392.0
+offset_top = 55.0
+offset_right = 955.0
+offset_bottom = 238.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 65
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Colisiones" type="Node2D" parent="." unique_id=527147813]
+position = Vector2(17, -53)
+
+[node name="Jugar" type="Area2D" parent="Colisiones" unique_id=1412980108]
+position = Vector2(0, -19)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Colisiones/Jugar" unique_id=809615887]
+position = Vector2(660, 317)
+scale = Vector2(1.8017652, 1.791104)
+shape = SubResource("RectangleShape2D_mwguu")
+
+[node name="Menu" type="Area2D" parent="Colisiones" unique_id=546456650]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Colisiones/Menu" unique_id=166389669]
+position = Vector2(660, 391)
+scale = Vector2(1.75751, 1.747664)
+shape = SubResource("RectangleShape2D_hxwqt")
+
+[node name="Salir" type="Area2D" parent="Colisiones" unique_id=416516144]
+position = Vector2(0, 33)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Colisiones/Salir" unique_id=1055415809]
+position = Vector2(660, 456)
+scale = Vector2(1.1318586, 1.1260542)
+shape = SubResource("RectangleShape2D_57qmd")
+
+[node name="Cursor2" type="Sprite2D" parent="." unique_id=1141583108]
+texture_filter = 1
+position = Vector2(679, 496)
+scale = Vector2(3.9675677, 3.9736843)
+texture = ExtResource("2_vuy3n")
+script = ExtResource("2_adspg")
+recorrido_abajo = 300.0
+tiempo_necesario = 3.0
+
+[node name="Area2D" type="Area2D" parent="Cursor2" unique_id=81131446]
+position = Vector2(1, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cursor2/Area2D" unique_id=765923458]
+position = Vector2(-1, -40.125)
+shape = SubResource("RectangleShape2D_y4ccj")
+
+[node name="Progreso" type="Node2D" parent="Cursor2" unique_id=308719129]
+position = Vector2(21.75, 1.25)
+scale = Vector2(0.5, 0.5)
+
+[node name="Outline" type="ColorRect" parent="Cursor2/Progreso" unique_id=578292962]
+offset_left = -10.0
+offset_top = -20.75
+offset_right = 10.0
+offset_bottom = 19.25
+pivot_offset = Vector2(10, 40)
+color = Color(0.14901961, 0.16862746, 0.26666668, 1)
+
+[node name="Fondo" type="ColorRect" parent="Cursor2/Progreso/Outline" unique_id=2017825694]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(8, 36)
+color = Color(0.3529412, 0.4117647, 0.53333336, 1)
+
+[node name="Relleno" type="ColorRect" parent="Cursor2/Progreso/Outline/Fondo" unique_id=951699611]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(8, 36)
+color = Color(0.3882353, 0.78039217, 0.3019608, 1)
+
+[connection signal="area_entered" from="Cursor2/Area2D" to="Cursor2" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Cursor2/Area2D" to="Cursor2" method="_on_area_2d_area_exited"]

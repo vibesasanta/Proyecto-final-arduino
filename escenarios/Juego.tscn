@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://p1rqmc2g5l72"]
+
+[ext_resource type="Script" uid="uid://ft6ytv7s356n" path="res://scripts/silla.gd" id="1_r067y"]
+[ext_resource type="Texture2D" uid="uid://1vf008vts7na" path="res://asets/sprites/fondo.png" id="1_syqrn"]
+[ext_resource type="Script" uid="uid://bxcbh8am6dx0p" path="res://scripts/Profesora.gd" id="2_hnwkr"]
+[ext_resource type="Script" uid="uid://w7vss0p5mw6i" path="res://scripts/Tiempo.gd" id="2_pkpap"]
+[ext_resource type="Texture2D" uid="uid://dny2lsuiiiba1" path="res://asets/sprites/personaje normal.png" id="2_ryn2i"]
+[ext_resource type="Texture2D" uid="uid://crnfxulvpp226" path="res://asets/sprites/personaje inclinado.png" id="3_mxrvu"]
+[ext_resource type="Shader" uid="uid://bng8efw1j3qwl" path="res://escenarios/shader.gdshader" id="5_frb2h"]
+[ext_resource type="Texture2D" uid="uid://oyd0oag2gj41" path="res://asets/sprites/profesora normal.png" id="5_snsv8"]
+[ext_resource type="Texture2D" uid="uid://djm1gobg6k36y" path="res://asets/sprites/profesora atenta.png" id="6_syqrn"]
+[ext_resource type="Texture2D" uid="uid://np8ppe3v53le" path="res://asets/sprites/profesora viendo.png" id="7_khtdl"]
+[ext_resource type="Texture2D" uid="uid://kk1co5m6tfr" path="res://asets/sprites/mesa.png" id="9_khtdl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(91, 86)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0u6y"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_frb2h"]
+shader = ExtResource("5_frb2h")
+shader_parameter/color_silueta = Color(0, 1, 0.2, 0.5)
+
+[node name="Juego" type="Node2D" unique_id=249602219]
+
+[node name="Fondo" type="Sprite2D" parent="." unique_id=1362099988]
+texture_filter = 1
+position = Vector2(480.44446, 270.75003)
+scale = Vector2(4.0037036, 4.0037036)
+texture = ExtResource("1_syqrn")
+
+[node name="Colisiones" type="Node2D" parent="." unique_id=1689208533]
+position = Vector2(480, 62)
+
+[node name="objetivo" type="Area2D" parent="Colisiones" unique_id=2000229627]
+script = ExtResource("1_r067y")
+recorrido_izquierda = 300.0
+recorrido_derecha = 300.0
+suavizado = 25.0
+sprite_recto = ExtResource("2_ryn2i")
+sprite_inclinado = ExtResource("3_mxrvu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Colisiones/objetivo" unique_id=1616138139]
+shape = SubResource("RectangleShape2D_57qmd")
+
+[node name="limites" type="Node2D" parent="Colisiones" unique_id=1474878378]
+
+[node name="max" type="Area2D" parent="Colisiones/limites" unique_id=1583335043]
+position = Vector2(60, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Colisiones/limites/max" unique_id=1172598717]
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="min" type="Area2D" parent="Colisiones/limites" unique_id=1834227742]
+position = Vector2(-60, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Colisiones/limites/min" unique_id=35982275]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="mid" type="Area2D" parent="Colisiones/limites" unique_id=2115405429]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Colisiones/limites/mid" unique_id=529048673]
+shape = SubResource("RectangleShape2D_d0u6y")
+
+[node name="Dibujos" type="Node2D" parent="." unique_id=968186121]
+
+[node name="Profesora" type="Sprite2D" parent="Dibujos" unique_id=805591739]
+texture_filter = 1
+position = Vector2(205.00002, 327)
+scale = Vector2(3, 3)
+texture = ExtResource("5_snsv8")
+script = ExtResource("2_hnwkr")
+sprite_idle = ExtResource("5_snsv8")
+sprite_aviso = ExtResource("6_syqrn")
+sprite_peligro = ExtResource("7_khtdl")
+
+[node name="mesa" type="Sprite2D" parent="Dibujos" unique_id=798365371]
+texture_filter = 1
+position = Vector2(557, 389)
+scale = Vector2(3, 3)
+texture = ExtResource("9_khtdl")
+
+[node name="Personaje" type="Node2D" parent="Dibujos" unique_id=1446134208]
+position = Vector2(41, 69)
+
+[node name="Silueta" type="Sprite2D" parent="Dibujos/Personaje" unique_id=997263985]
+texture_filter = 1
+material = SubResource("ShaderMaterial_frb2h")
+position = Vector2(740, 427)
+scale = Vector2(3, 3)
+texture = ExtResource("3_mxrvu")
+offset = Vector2(-26, -41.333344)
+
+[node name="Personaje" type="Sprite2D" parent="Dibujos/Personaje" unique_id=1695068194]
+texture_filter = 1
+position = Vector2(740, 427)
+scale = Vector2(3, 3)
+texture = ExtResource("3_mxrvu")
+offset = Vector2(-26, -41.333336)
+
+[node name="Progreso" type="Node2D" parent="Dibujos/Personaje" unique_id=1697772441]
+
+[node name="Outline" type="ColorRect" parent="Dibujos/Personaje/Progreso" unique_id=1261961991]
+offset_left = 640.0
+offset_top = 191.0
+offset_right = 660.0
+offset_bottom = 231.0
+pivot_offset = Vector2(10, 40)
+color = Color(0, 0, 0, 1)
+
+[node name="Fondo" type="ColorRect" parent="Dibujos/Personaje/Progreso/Outline" unique_id=678464567]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(8, 36)
+color = Color(0.34407577, 0.34407574, 0.34407574, 1)
+
+[node name="Relleno" type="ColorRect" parent="Dibujos/Personaje/Progreso/Outline/Fondo" unique_id=1152290329]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(8, 36)
+color = Color(0, 1, 0, 1)
+
+[node name="Tiempo" type="Node2D" parent="." unique_id=1154225906]
+script = ExtResource("2_pkpap")
+tiempo_total = 60.0
+
+[node name="Outline" type="ColorRect" parent="Tiempo" unique_id=1694353690]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 30.0
+offset_top = 20.0
+offset_right = 930.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(450, 20)
+color = Color(0, 0, 0, 1)
+
+[node name="Fondo" type="ColorRect" parent="Tiempo/Outline" unique_id=374289242]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -445.0
+offset_top = -15.0
+offset_right = 445.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(450, 20)
+color = Color(0.31431612, 0.31431612, 0.3143161, 1)
+
+[node name="Relleno" type="ColorRect" parent="Tiempo/Outline/Fondo" unique_id=726162367]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -445.0
+offset_top = -15.0
+offset_right = 445.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(450, 20)
+color = Color(0.99607843, 0.68235296, 0.20392157, 1)
+
+[node name="puntos" type="Label" parent="." unique_id=1487665533]
+offset_left = 786.0
+offset_top = 72.0
+offset_right = 928.6087
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 51
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="Colisiones/objetivo" to="Colisiones/objetivo" method="_on_area_entered"]
+[connection signal="area_exited" from="Colisiones/objetivo" to="Colisiones/objetivo" method="_on_area_exited"]

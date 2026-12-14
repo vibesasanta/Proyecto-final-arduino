@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://427km4kuf16v"]
+
+[ext_resource type="Texture2D" uid="uid://cdheuisnl42y0" path="res://asets/sprites/menu principal.png" id="1_5aw17"]
+[ext_resource type="Script" uid="uid://dm0d5eqo28xeq" path="res://scripts/controlMenu.gd" id="1_vpm04"]
+[ext_resource type="Texture2D" uid="uid://c1qvyjdo21hy" path="res://asets/sprites/cursor.png" id="2_v72cu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mmfao"]
+size = Vector2(20, 15.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(40, 40)
+
+[node name="Node2D" type="Node2D" unique_id=2133335995]
+
+[node name="Fondo" type="Sprite2D" parent="." unique_id=668641244]
+texture_filter = 1
+position = Vector2(479.94446, 270.125)
+scale = Vector2(4, 4)
+texture = ExtResource("1_5aw17")
+
+[node name="Labels" type="Node2D" parent="." unique_id=1786991964]
+
+[node name="Cursor" type="Sprite2D" parent="." unique_id=1429655582]
+texture_filter = 1
+position = Vector2(762, 506)
+scale = Vector2(4, 4)
+texture = ExtResource("2_v72cu")
+script = ExtResource("1_vpm04")
+tiempo_necesario = 3.0
+
+[node name="Area2D" type="Area2D" parent="Cursor" unique_id=2015449604]
+position = Vector2(1, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cursor/Area2D" unique_id=750951534]
+position = Vector2(-1, -40.125)
+shape = SubResource("RectangleShape2D_mmfao")
+
+[node name="Progreso" type="Node2D" parent="Cursor" unique_id=953133256]
+position = Vector2(21.75, 1.25)
+scale = Vector2(0.5, 0.5)
+
+[node name="Outline" type="ColorRect" parent="Cursor/Progreso" unique_id=1401360036]
+offset_left = -10.0
+offset_top = -20.75
+offset_right = 10.0
+offset_bottom = 19.25
+pivot_offset = Vector2(10, 40)
+color = Color(0.14901961, 0.16862746, 0.26666668, 1)
+
+[node name="Fondo" type="ColorRect" parent="Cursor/Progreso/Outline" unique_id=622836158]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(8, 36)
+color = Color(0.3529412, 0.4117647, 0.53333336, 1)
+
+[node name="Relleno" type="ColorRect" parent="Cursor/Progreso/Outline/Fondo" unique_id=991154985]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(8, 36)
+color = Color(0.3882353, 0.78039217, 0.3019608, 1)
+
+[node name="Colisiones" type="Node2D" parent="." unique_id=1384319505]
+
+[node name="Salir" type="Area2D" parent="Colisiones" unique_id=734970971]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Colisiones/Salir" unique_id=781029860]
+position = Vector2(721, 435)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Jugar" type="Area2D" parent="Colisiones" unique_id=1718052667]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Colisiones/Jugar" unique_id=1524267768]
+position = Vector2(718, 323)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="area_entered" from="Cursor/Area2D" to="Cursor" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Cursor/Area2D" to="Cursor" method="_on_area_2d_area_exited"]
