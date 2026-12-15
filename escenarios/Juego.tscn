@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://oyd0oag2gj41" path="res://asets/sprites/profesora normal.png" id="5_snsv8"]
 [ext_resource type="Texture2D" uid="uid://djm1gobg6k36y" path="res://asets/sprites/profesora atenta.png" id="6_syqrn"]
 [ext_resource type="Texture2D" uid="uid://np8ppe3v53le" path="res://asets/sprites/profesora viendo.png" id="7_khtdl"]
+[ext_resource type="Texture2D" uid="uid://crdhldvmhvjfo" path="res://asets/sprites/peligro.png" id="9_23iyq"]
 [ext_resource type="Texture2D" uid="uid://kk1co5m6tfr" path="res://asets/sprites/mesa.png" id="9_khtdl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
@@ -38,8 +39,7 @@ position = Vector2(480, 62)
 
 [node name="objetivo" type="Area2D" parent="Colisiones" unique_id=2000229627]
 script = ExtResource("1_r067y")
-recorrido_izquierda = 300.0
-recorrido_derecha = 300.0
+angulo_objetivo_max = 20.0
 suavizado = 25.0
 sprite_recto = ExtResource("2_ryn2i")
 sprite_inclinado = ExtResource("3_mxrvu")
@@ -50,13 +50,13 @@ shape = SubResource("RectangleShape2D_57qmd")
 [node name="limites" type="Node2D" parent="Colisiones" unique_id=1474878378]
 
 [node name="max" type="Area2D" parent="Colisiones/limites" unique_id=1583335043]
-position = Vector2(60, 0)
+position = Vector2(69, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Colisiones/limites/max" unique_id=1172598717]
 shape = SubResource("RectangleShape2D_yf5fn")
 
 [node name="min" type="Area2D" parent="Colisiones/limites" unique_id=1834227742]
-position = Vector2(-60, 0)
+position = Vector2(-73, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Colisiones/limites/min" unique_id=35982275]
 shape = SubResource("RectangleShape2D_g4v7s")
@@ -74,9 +74,15 @@ position = Vector2(205.00002, 327)
 scale = Vector2(3, 3)
 texture = ExtResource("5_snsv8")
 script = ExtResource("2_hnwkr")
+duracion_aviso = 2.0
 sprite_idle = ExtResource("5_snsv8")
 sprite_aviso = ExtResource("6_syqrn")
 sprite_peligro = ExtResource("7_khtdl")
+
+[node name="aviso" type="Sprite2D" parent="Dibujos/Profesora" unique_id=581316466]
+visible = false
+position = Vector2(43.666664, -39.666668)
+texture = ExtResource("9_23iyq")
 
 [node name="mesa" type="Sprite2D" parent="Dibujos" unique_id=798365371]
 texture_filter = 1

@@ -15,6 +15,8 @@ enum Estado { IDLE, AVISO, PELIGRO }
 @export var sprite_aviso: Texture2D
 @export var sprite_peligro: Texture2D
 
+@onready var icono_alerta: Sprite2D = $aviso
+
 var estado_actual: Estado = Estado.IDLE
 var tiempo_restante: float = 0.0
 var cambiando_escena: bool = false
@@ -49,16 +51,19 @@ func _cambiar_estado(nuevo_estado: Estado) -> void:
 			tiempo_restante = randf_range(idle_min, idle_max)
 			if sprite_idle:
 				texture = sprite_idle
+			icono_alerta.visible = false
 			print("Profesora: IDLE (", snapped(tiempo_restante, 0.1), " s)")
 			
 		Estado.AVISO:
 			tiempo_restante = duracion_aviso
 			if sprite_aviso:
 				texture = sprite_aviso
+			icono_alerta.visible = true
 			print("Profesora: AVISO (", tiempo_restante, " s)")
 			
 		Estado.PELIGRO:
 			tiempo_restante = randf_range(peligro_min, peligro_max)
 			if sprite_peligro:
 				texture = sprite_peligro
+			icono_alerta.visible = false
 			print("Profesora: PELIGRO (", snapped(tiempo_restante, 0.1), " s)")

@@ -90,6 +90,7 @@ position = Vector2(679, 496)
 scale = Vector2(3.9675677, 3.9736843)
 texture = ExtResource("2_vuy3n")
 script = ExtResource("2_adspg")
+angulo_max = 20.0
 recorrido_abajo = 300.0
 tiempo_necesario = 3.0
 

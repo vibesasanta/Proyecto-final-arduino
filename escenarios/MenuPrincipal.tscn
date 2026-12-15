@@ -26,6 +26,7 @@ position = Vector2(762, 506)
 scale = Vector2(4, 4)
 texture = ExtResource("2_v72cu")
 script = ExtResource("1_vpm04")
+angulo_max = 20.0
 tiempo_necesario = 3.0
 
 [node name="Area2D" type="Area2D" parent="Cursor" unique_id=2015449604]
